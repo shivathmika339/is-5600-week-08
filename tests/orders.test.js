@@ -18,6 +18,16 @@ describe('Orders Module', () => {
     await productTestHelper.cleanupTestData();
   });
 
+  async function edit(_id, change) {
+  const order = await get(_id)
+  Object.keys(change).forEach(key => {
+    order[key] = change[key]
+  })
+  await order.save()
+  return order
+  }
+
+
   describe('list', () => {
     it('should list orders', async () => {
       const orders = await list();
@@ -34,4 +44,26 @@ describe('Orders Module', () => {
       expect(createdOrder.buyerEmail).toBe(orderData.buyerEmail);
     });
   });
+
+  describe('get', () => {
+  it('should get an order by id', async () => {
+    const order = await get(createdOrder._id);
+
+    expect(order).toBeDefined();
+    expect(order._id).toBe(createdOrder._id);
+  });
+  });
+
+  describe('edit', () => {
+  it('should edit an order', async () => {
+    const change = { status: 'COMPLETED' };
+
+    const editedOrder = await edit(createdOrder._id, change);
+
+    expect(editedOrder).toBeDefined();
+    expect(editedOrder.status).toBe('COMPLETED');
+  });
+  });
+
+
 });
