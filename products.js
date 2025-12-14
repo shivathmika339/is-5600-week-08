@@ -84,11 +84,6 @@ async function destroy(_id) {
   return await Product.deleteOne({ _id })
 }
 
-async function get(_id) {
-  const product = await Product.findById(_id)
-  return product
-}
-
 
 module.exports = {
   list,

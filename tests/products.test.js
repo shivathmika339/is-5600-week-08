@@ -1,5 +1,5 @@
 // tests/product.test.js
-const { mockDb, mockProducts } = require('./db.mock');
+const { mockDb} = require('./db.mock');
 const { list } = require('../products');
 
 // Mock the db module to use our mockDb
@@ -38,9 +38,6 @@ describe('Product Module', () => {
   });
  });
 
- async function destroy(_id) {
-  return await Product.deleteOne({ _id })
-}
 
 describe('destroy', () => {
   it('should delete a product', async () => {
@@ -54,6 +51,5 @@ describe('destroy', () => {
     expect(result.deletedCount).toBe(1);
   });
  });
-
 
 });
