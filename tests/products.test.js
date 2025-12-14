@@ -13,4 +13,13 @@ describe('Product Module', () => {
   });
 
   // your tests go here
+  // tests/product.test.js
+
+// This test goes in the greater `describe('Product Module')` function
+  describe('list', () => {
+  it('should list all products', async () => {
+    const products = await list();
+    expect(products.length).toBeGreaterThan(0);
+    });
+  });
 });
