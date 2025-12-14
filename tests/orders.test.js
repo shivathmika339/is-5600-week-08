@@ -24,4 +24,14 @@ describe('Orders Module', () => {
       expect(orders.length).toBeGreaterThan(4);
     });
   });
+
+  // tests/orders.test.js
+
+  describe('create', () => {
+    it('should create an order', async () => {
+      createdOrder = await create(orderData);
+      expect(createdOrder).toBeDefined();
+      expect(createdOrder.buyerEmail).toBe(orderData.buyerEmail);
+    });
+  });
 });
